@@ -1,0 +1,46 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: lightgray;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.subject-list {
+    background-color: white;
+    padding: 20px 40px;
+    border-radius: 8px;
+    width: 250px;
+}
+
+.subject-list li {
+    margin-bottom: 10px;
+}
+
+.profile {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 250px;
+    margin-bottom: 15px;
+}
+
+.profile-line {
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkblue;
+}

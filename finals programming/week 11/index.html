@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background-color: #f2f2f2;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+        }
+
+        #success {
+            color: green;
+        }
+
+        #errors {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form id="registrationForm">
+
+        <!-- Text Input -->
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" required>
+
+        <!-- Number Input -->
+        <label for="age">Age:</label>
+        <input type="number" id="age" required>
+
+        <!-- Select Input -->
+        <label for="course">Course:</label>
+        <select id="course" required>
+            <option value="">Choose Course</option>
+            <option value="BSIT">BSIT</option>
+            <option value="BSBA">BSBA</option>
+            <option value="BSED">BSED</option>
+        </select>
+
+        <!-- Radio Input -->
+        <label>Year Level:</label>
+
+
+        <input type="radio" id="first" name="year" value="1st Year">
+        <label for="first">1st Year</label>
+
+        <input type="radio" id="second" name="year" value="2nd Year">
+        <label for="second">2nd Year</label>
+
+        <input type="radio" id="third" name="year" value="3rd Year">
+        <label for="third">3rd Year</label>
+
+        <!-- Checkbox Input -->
+        <input type="checkbox" id="agree">
+        <label for="agree">I agree to the registration.</label>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <h3 id="success"></h3>
+
+    <ul id="errors"></ul>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        // Get the form
+        let form = document.getElementById("registrationForm");
+
+        // Handle form submission
+        form.addEventListener("submit", function(event) {
+
+            // Stop the page from refreshing
+            event.preventDefault();
+
+            // Get all input values
+            let name = document.getElementById("name").value;
+            let age = Number(document.getElementById("age").value);
+            let course = document.getElementById("course").value;
+
+            let year = document.querySelector(
+                'input[name="year"]:checked'
+            );
+
+            let agree = document.getElementById("agree").checked;
+
+            // Clear old messages
+            document.getElementById("success").textContent = "";
+            document.getElementById("errors").innerHTML = "";
+            document.getElementById("result").textContent = "";
+
+            // Create an error list
+            let errors = [];
+
+            // Check required fields
+            if (name.trim() === "") {
+                errors.push("Please enter your name.");
+            }
+
+            if (document.getElementById("age").value === "") {
+                errors.push("Please enter your age.");
+            }
+
+            if (course === "") {
+                errors.push("Please select your course.");
+            }
+
+            if (year === null) {
+                errors.push("Please select your year level.");
+            }
+
+            if (agree === false) {
+                errors.push("Please agree to the registration.");
+            }
+
+            // Check age range
+            if (document.getElementById("age").value !== "") {
+                if (age < 15 || age > 100) {
+                    errors.push("Age must be between 15 and 100.");
+                }
+            }
+
+            // Check selection condition
+            if (course !== "" && year !== null) {
+                if (course === "BSIT" && year.value === "3rd Year") {
+                    errors.push("BSIT 3rd Year is not available in this form.");
+                }
+            }
+
+            // Display errors
+            if (errors.length > 0) {
+
+                for (let i = 0; i < errors.length; i++) {
+                    let item = document.createElement("li");
+                    item.textContent = errors[i];
+
+                    document.getElementById("errors").appendChild(item);
+                }
+
+            } else {
+
+                // Display success message
+                document.getElementById("success").textContent =
+                    "Registration Successful!";
+
+                // Compute result
+                let nextAge = age + 1;
+
+                document.getElementById("result").textContent =
+                    "Your age next year will be " + nextAge + ".";
+            }
+
+        });
+
+    </script>
+
+
+</body>
+</html>
